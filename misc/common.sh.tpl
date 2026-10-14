@@ -96,6 +96,19 @@ check_tf () {
   fi
 }
 
+# templated function that will clear caches of detected tools
+clear_caches() {
+  descrtuctive=false
+
+  {{#if (is_executable "uv")}}
+  uv cache prune
+  uv cache clear # TODO if flag set
+  {{/if}}
+  {{#if (is_executable "pnpm")}}
+  pnpm store prune
+  {{/if}}
+}
+
 # alias.sh
 extract () {
     if [ -f "$1" ] ; then
