@@ -20,5 +20,9 @@ SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d048", MODE="06
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d048", MODE="0660", TAG+="uaccess"
 
 # ID 3434:d030 Keychron Link Wireless -- currently unused
-#SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d030", TAG+="uaccess"
-#SUBSYSTEM=="usb", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d030", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d030", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="d030", TAG+="uaccess"
+
+# Grants local user access to USB DFU-class bootloader device so firmware can be flashed without root
+# taken from https://github.com/linuxgamerlife/lgl-keychron-helper/blob/main/resources/udev/70-lgl-usb-dfu.rules
+# SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:fe0102:*", TAG+="uaccess"
