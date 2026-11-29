@@ -6,6 +6,7 @@ minimum_release_age = "5d"
 [tools]
 "aqua:atuinsh/atuin"            = "latest"
 "aqua:dandavison/delta"         = "latest"
+"aqua:jesseduffield/lazygit"    = "latest"
 "aqua:micahkepe/jsongrep"       = "latest"
 "aqua:getsops/sops"             = "latest"
 "aqua:SuperCuber/dotter"        = "latest"

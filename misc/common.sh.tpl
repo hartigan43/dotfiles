@@ -15,7 +15,8 @@ unamestr="${unamestr:-$(uname)}"
 nvim="$(command -v nvim)"
 vim="$(command -v vim)"
 zed="$(command -v zeditor)"
-
+# NOTE: Consider MISE_CARGO_HOME and MISE_RUSTUP_HOME if separating mise from other rusttoolchain
+# is necessary - https://mise.jdx.dev/lang/rust.html#where-rustup-and-cargo-live
 # use XDG_DATA_HOME or equivalent path on macOS for compatibility
 export CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -129,6 +130,11 @@ extract () {
      else
          echo "'$1' is not a valid file"
      fi
+}
+
+# clone and cd into the directory
+gcd () {
+  git clone "$1" && cd "$(basename "$1" .git)"
 }
 
 # git commit -am "commit message"
@@ -350,8 +356,11 @@ fi
 
 # TODO SET AND SOURCE FROM FILE - FZF_DEFAULT_OPTS_FILE
 # https://github.com/junegunn/fzf?tab=readme-ov-file#environment-variables for more info
-  export FZF_DEFAULT_COMMAND="fd --type f"
+# https://github.com/junegunn/fzf#respecting-gitignore use fd and search gitignore
+  export FZF_DEFAULT_COMMAND="fd --type f --strip-cwd-prefix --hidden --follow --exclude .git"
   export FZF_ALT_C_COMMAND="fd --type d --follow"
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
 {{/if}}
 
 # fkill - kill processes - list only the ones you can kill
@@ -426,6 +435,7 @@ prepend_to_path "$HOME/.local/bin"
 # mise - loaded after other path modifications but before other
 # tooling as the hook-env is needed for other tools to function properly
 if [ ! -f "$HOME/.local/bin/mise" ] ; then
+  # shellcheck source=${HOME}/.doftiles/helper_scripts/mise_install.sh
   source "$HOME/.dotfiles/helper_scripts/mise_install.sh" && mise_install
 else
   {{#if (eq login_shell "zsh") }}
