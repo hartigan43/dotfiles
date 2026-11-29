@@ -109,8 +109,9 @@ history_filter = [
   "^export *.*([Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]|[Pp][Aa][Ss][Ss]|[Tt][Oo][Kk][Ee][Nn]).*=",
   "^gocryptfs",
   "^fusermount -U",
-  "^podman *tashap",
+  "^podman *ashap",
   "^yt-dlp *.",
+  "^vlc *.",
 ]
 
 ## prevent commands run with cwd matching any of these regexes from being written
