@@ -282,17 +282,12 @@ else
   run_required ensure_symlink "${DOTFILES_DIR}/config/mise/config.toml" "${HOME}/.config/mise/config.toml"
 fi
 
+# TODO DREPREACTED managed by mise, marked for removal
 # TODO make configurable path and as a helper script function?  These paths map to configured path in common.sh/zshrc
 # TODO these vars are necessary outside the rust install as we pass the path to the mise install command
-. "${HELPER_DIR}/rust_install.sh"
-require_function rust_install
-run_required rust_install
-
-#export RUSTUP_HOME="${HOME}/.local/share/rust/rustup"
-#export CARGO_HOME="${HOME}/.local/share/rust/cargo"
-#
-#mkdir -p "$RUSTUP_HOME" "$CARGO_HOME"
-#curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --no-modify-path
+#. "${HELPER_DIR}/rust_install.sh"
+#require_function rust_install
+#run_required rust_install
 
 if [[ "${PLATFORM}" != "Darwin" ]] ; then
   if confirm "set current user's real name"; then

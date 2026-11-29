@@ -15,7 +15,8 @@ unamestr="${unamestr:-$(uname)}"
 nvim="$(command -v nvim)"
 vim="$(command -v vim)"
 zed="$(command -v zeditor)"
-
+# NOTE: Consider MISE_CARGO_HOME and MISE_RUSTUP_HOME if separating mise from other rusttoolchain
+# is necessary - https://mise.jdx.dev/lang/rust.html#where-rustup-and-cargo-live
 # use XDG_DATA_HOME or equivalent path on macOS for compatibility
 export CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"

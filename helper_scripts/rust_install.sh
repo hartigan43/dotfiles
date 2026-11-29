@@ -1,4 +1,5 @@
 # this script shell-agnostic and intended to be sourced, not executed directly
+# DEPRECATED: rust install is currently being managed with mise
 
 # TODO own script?
 read_with_default() {

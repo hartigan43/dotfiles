@@ -27,6 +27,8 @@ export STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 nvim="$(command -v nvim)"
 vim="$(command -v vim)"
 zed="$(command -v zeditor)"
+# NOTE: Consider MISE_CARGO_HOME and MISE_RUSTUP_HOME if separating mise from other rusttoolchain
+# is necessary - https://mise.jdx.dev/lang/rust.html#where-rustup-and-cargo-live
 export ATAC_KEY_BINDINGS="${HOME}/.config/atac/vim_key_bindings.toml"
 export CARGO_HOME="${DATA_HOME}"/rust/cargo
 export DIFFPROG="${delta:-${EDITOR} -d}" # vim and nvim use -d for diffmode
@@ -280,7 +282,8 @@ tup () {
     echo y # enable keybindings
     echo n #update config files
   } | ./install --xdg
-  rustup update && rustup component add rust-analyzer
+  # TODO eval mise rust management
+  # rustup update && rustup component add rust-analyzer -- handled by mise
   cd "${CURRDIR}" || return
   echo "Refreshing the shell with exec ${SHELL}"
   exec "${SHELL}"
