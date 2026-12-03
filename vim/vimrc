@@ -154,7 +154,8 @@ set writebackup                                   "enabling temp backups during 
 "  set notermsync
 "endif
 
-if !empty($EDITOR_MONOTONE)
+"if !empty($EDITOR_MONOTONE)
+if $EDITOR_MONOTONE ==? 'true'
   set background=light
   colorscheme komau-mod                           "for future nvim split: https://github.com/ntk148v/komau.vim#neovim-lua
   highlight Comment cterm=italic gui=italic
